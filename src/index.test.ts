@@ -11,7 +11,7 @@ test("declares object operations under the bucket's read grant", () => {
 });
 
 test("calls the resource with its bound id and returns the download link", async () => {
-  const ready = { status: "ready", url: "https://storage.example/object", expiresAt: 1900000000000 };
+  const ready = { status: "ready" as const, url: "https://storage.example/object", expiresAt: 1900000000000 };
   const client = objectStoreClient({
     *call(input) {
       expect(input).toEqual({
@@ -25,7 +25,7 @@ test("calls the resource with its bound id and returns the download link", async
 });
 
 test("returns a refusal and rejects an invalid download answer", async () => {
-  const refusal = { status: "refused", reason: "permission denied" };
+  const refusal = { status: "refused" as const, reason: "permission denied" };
   const refused = objectStoreClient({ *call() { return refusal; } }, "inputs", "account/default/inputs");
   expect(await Effect.runPromise(Effect.gen(() => refused.getObject("archive.zip")))).toEqual(refusal);
 
@@ -37,7 +37,7 @@ test("returns a refusal and rejects an invalid download answer", async () => {
 });
 
 test("passes the continuation cursor and returns one page", async () => {
-  const page = { status: "listed", objects: [{ key: "inputs/source.zip", size: 42 }], cursor: null };
+  const page = { status: "listed" as const, objects: [{ key: "inputs/source.zip", size: 42 }], cursor: null };
   const client = objectStoreClient({
     *call(input) {
       expect(input).toEqual({

@@ -27,7 +27,7 @@ export const objectStore = defineProvider({
       createdIn: {
         id: bucketId,
         read: bucketId.ofParts,
-        write: (_spec, { parts }) => ({ account: parts.account!, location: parts.location!, name: parts.name! }),
+        write: (_spec, { parts }) => ({ account: parts["account"]!, location: parts["location"]!, name: parts["name"]! }),
       },
       listedIn: { id: null, read: () => "everything", write: (parent) => parent },
       idAfter: () => "unchanged",
