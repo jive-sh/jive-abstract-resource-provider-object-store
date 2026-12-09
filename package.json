@@ -1,8 +1,8 @@
 {
   "$schema": "./package.schema.json",
   "license": "MIT",
-  "name": "jive-abstract-connector-object-store",
-  "description": "The Jive provider contract and workflow client for read-only object storage.",
+  "name": "jive-abstract-resource-provider-object-store",
+  "description": "The Jive resource provider for object stores: buckets a workflow reads objects from. It declares each resource type with its validators, permissions and functions, and jive-connector-<system> packages implement it.",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -52,7 +52,7 @@
     }
   },
   "dependencies": {
-    "jive-abstract-connector": "0.9.0"
+    "jive-abstract-connector": "^0.10.0"
   },
   "peerDependencies": {
     "convex": "^1.48.0",

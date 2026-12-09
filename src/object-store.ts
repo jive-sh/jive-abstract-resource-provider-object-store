@@ -19,6 +19,8 @@ export const objectStore = defineProvider({
   resourceTypes: {
     bucket: defineResourceType({
       module: "buckets",
+      label: "Buckets",
+      description: "Buckets whose objects a workflow can list and download",
       spec: bucketSpec,
       resource: v.object({ id: v.string(), ...bucketSpec.fields }),
       changes: v.object({}),
