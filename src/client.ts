@@ -39,19 +39,19 @@ const listObjectsAnswer = Schema.Union([
   ...refusals,
 ]);
 
-/** Use a step's Resources service with the alias and the bucket ID from that workflow's binding. */
-export const objectStoreClient = <Failure>(calls: ResourceCalls<Failure>, resource: string, id: string) => {
+/** The organization resolves the declared resource name to a bucket. */
+export const objectStoreClient = <Failure>(calls: ResourceCalls<Failure>, resource: string) => {
   const module = objectStore.resourceTypes.bucket.module;
 
   return {
     *getObject(key: string): Effect.fn.Return<GetObjectResult | Refused, Failure | InvalidObjectStoreAnswer> {
-      const answer = yield* calls.call({ resource, module, function: "getObject", args: { id, key } });
+      const answer = yield* calls.call({ resource, module, function: "getObject", args: { key } });
       return yield* Schema.decodeUnknownEffect(getObjectAnswer)(answer).pipe(
         Effect.mapError(() => new InvalidObjectStoreAnswer({ operation: "getObject" })),
       );
     },
     *listObjects(prefix: string, cursor?: string): Effect.fn.Return<ListObjectsResult | Refused, Failure | InvalidObjectStoreAnswer> {
-      const args = cursor === undefined ? { id, prefix } : { id, prefix, cursor };
+      const args = cursor === undefined ? { prefix } : { prefix, cursor };
       const answer = yield* calls.call({ resource, module, function: "listObjects", args });
       return yield* Schema.decodeUnknownEffect(listObjectsAnswer)(answer).pipe(
         Effect.mapError(() => new InvalidObjectStoreAnswer({ operation: "listObjects" })),

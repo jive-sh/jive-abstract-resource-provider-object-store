@@ -31,16 +31,21 @@ object until it expires, so keep it out of logs and persisted workflow outputs.
 
 ## Workflow steps
 
-Declare `resources: { inputs: { provider: "object-store", type: "bucket", permissions: ["read"] } }` and give the step
-access to `inputs` and `Resources.Resources` from `@jive-sh/workflow-platform` 1.12.0 or later. Supply the id of the
-bucket the organization bound to `inputs`.
+Declare `inputs` in the workflow's `resources` and give the step access to it and the platform's
+`Resources.Resources` service. The organization resolves `inputs` to the bound bucket.
 
 ```ts
+import { Resources } from "@jive-sh/workflow-platform";
 import { objectStoreClient } from "jive-abstract-resource-provider-object-store";
 
+const resources = {
+  inputs: { provider: "object-store", type: "bucket", permissions: ["read"] },
+};
+const access = { services: [Resources.Resources], resources: ["inputs"] };
+
 // Inside the step's run generator
-const resources = yield* Resources.Resources;
-const bucket = objectStoreClient(resources, "inputs", boundBucketId);
+const calls = yield* Resources.Resources;
+const bucket = objectStoreClient(calls, "inputs");
 const answer = yield* bucket.getObject(toolchainKey);
 ```
 

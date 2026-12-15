@@ -3,7 +3,7 @@
   "license": "MIT",
   "name": "jive-abstract-resource-provider-object-store",
   "description": "The Jive resource provider for object stores: buckets a workflow reads objects from. It declares each resource type with its validators, permissions and functions, and jive-connector-<system> packages implement it.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "jive:cicd:get-config": "jive-library cicd get-config",
